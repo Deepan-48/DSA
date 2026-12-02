@@ -5,20 +5,21 @@ class Solution(object):
         :type h: int
         :rtype: int
         """
-        low=1
-        high=max(piles)
-    
-        while low<high:
-            mid=low+(high-low)//2
-            if self.calHours(piles,mid,h):
-                high=mid
+        lo = 1
+        hi = max(piles)
+
+        while lo <= hi:
+            mid = (lo + hi) // 2
+
+            hours = 0
+
+            for pile in piles:
+                hours += (pile + mid - 1) // mid
+
+            if hours <= h:
+                ans = mid
+                hi = mid - 1
             else:
-                low=mid+1
-        return low
-    def calHours(self,piles,speed,h):
-        hours=0
-        for pile in piles:
-            hours+=(pile-1)/speed+1
-            if hours>h:
-                return False
-        return True
+                lo = mid + 1
+
+        return ans
