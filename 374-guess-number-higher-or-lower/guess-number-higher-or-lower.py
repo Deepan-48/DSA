@@ -16,9 +16,9 @@ class Solution(object):
         while left<=right:
             mid=left+(right-left)//2
             result=guess(mid)
-            if result==0:
-                return mid
-            elif result==-1:
+            if result==-1:
                 right=mid-1
-            else:
+            elif result==1:
                 left=mid+1
+            else:
+                return mid
