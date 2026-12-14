@@ -4,7 +4,7 @@ class Solution(object):
         :type arr: List[int]
         :rtype: int
         """
-        
+        """
         low = 0
         high = len(arr) - 1
 
@@ -17,3 +17,5 @@ class Solution(object):
                 high = mid
 
         return low
+        """
+        return arr.index(max(arr))
